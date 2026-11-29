@@ -1,0 +1,59 @@
+name: Android-App bauen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Web-App bauen
+        run: |
+          npm ci
+          npm run build
+          npx cap sync android
+
+      - name: APK bauen
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk ../Outfit-heute.apk
+
+      - name: APK als Download veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete app --yes --cleanup-tag || true
+          gh release create app Outfit-heute.apk \
+            --title "Outfit heute – neueste Version" \
+            --notes "Zum Installieren auf dem Handy: Outfit-heute.apk unten antippen und herunterladen, dann öffnen. Gebaut aus Commit ${GITHUB_SHA::7}." \
+            --target "$GITHUB_SHA" \
+            --latest
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Outfit-heute-apk
+          path: Outfit-heute.apk

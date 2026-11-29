@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f4f8">
+  <title>Outfit heute</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo-row">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="var(--accent)"/><path d="M18 11l-9 5 3.5 7 4-1.8V37h15V21.2l4 1.8L39 16l-9-5c-.8 2.6-3.2 4.2-6 4.2S18.8 13.6 18 11z" fill="var(--accent-ink)"/></svg>
+        <h1>Outfit<span>.</span>heute</h1>
+      </div>
+      <div class="brand-right">
+        <div class="date" id="today"></div>
+        <button class="icon-btn" id="settingsBtn" type="button" aria-label="Einstellungen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-heute" aria-selected="true" aria-controls="view-heute">Outfit für heute</button>
+      <button role="tab" id="tab-schrank" aria-selected="false" aria-controls="view-schrank">Kleiderschrank <span class="count" id="count"></span></button>
+    </div>
+  </header>
+
+  <section class="view" id="view-heute" role="tabpanel">
+    <div id="keyHint"></div>
+    <div class="group">
+      <p class="label">Welche Farben möchtest du heute tragen? (mehrere möglich)</p>
+      <div class="chips" id="colorChips"></div>
+    </div>
+    <div class="group">
+      <p class="label">Gibt es einen Anlass?</p>
+      <div class="chips" id="occasionChips"></div>
+    </div>
+    <div class="group">
+      <p class="label">Wie ist das Wetter?</p>
+      <div class="chips" id="weatherChips"></div>
+    </div>
+    <div class="group">
+      <label class="label" for="wish">Sonst noch ein Wunsch? (optional)</label>
+      <input type="text" id="wish" placeholder="z. B. bequem, eher schick, mit Sneakern …">
+    </div>
+    <button class="btn btn-primary btn-block" id="goBtn" type="button">Outfit zusammenstellen</button>
+    <div id="resultArea"></div>
+  </section>
+
+  <section class="view" id="view-schrank" role="tabpanel" hidden>
+    <div class="scan">
+      <h2>Kleidungsstück scannen</h2>
+      <p class="note">Mach ein Foto oder wähle mehrere Bilder aus. Die KI erkennt Art, Farbe und Stil, du kannst alles danach anpassen.</p>
+      <div class="row" style="width:100%;max-width:420px">
+        <label class="btn btn-primary" for="camInput">Foto aufnehmen</label>
+        <label class="btn btn-ghost" for="fileInput">Bilder auswählen</label>
+      </div>
+      <input type="file" id="camInput" accept="image/*" capture="environment" hidden>
+      <input type="file" id="fileInput" accept="image/*" multiple hidden>
+      <button class="btn btn-ghost btn-small" id="manualBtn" type="button">Ohne Foto eintragen</button>
+      <div class="status" id="scanStatus" aria-live="polite"></div>
+    </div>
+    <div class="filters" id="filterChips"></div>
+    <div id="wardrobe"></div>
+  </section>
+</div>
+<div id="sheetRoot"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
